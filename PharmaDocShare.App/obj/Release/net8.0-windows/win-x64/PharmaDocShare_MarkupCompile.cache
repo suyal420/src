@@ -1,0 +1,20 @@
+﻿PharmaDocShare
+2.0.2611.96
+
+winexe
+C#
+.cs
+E:\Doc share app\src\PharmaDocShare.App\obj\Release\net8.0-windows\win-x64\
+PharmaDocShare
+none
+false
+TRACE;RELEASE;NET;NET8_0;NETCOREAPP
+E:\Doc share app\src\PharmaDocShare.App\App.xaml
+71601552846
+
+101355857586
+211-157272007
+MainWindow.xaml;Views\AutoLockSettingsDialog.xaml;Views\BackupScheduleDialog.xaml;Views\InputDialog.xaml;Views\ResetPasswordDialog.xaml;Views\ServerDashboardView.xaml;Views\SetupWizardView.xaml;
+
+False
+

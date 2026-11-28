@@ -1,0 +1,12 @@
+E:\Doc share app\src\PharmaDocShare.Core\bin\Release\net8.0-windows\PharmaDocShare.Core.deps.json
+E:\Doc share app\src\PharmaDocShare.Core\bin\Release\net8.0-windows\PharmaDocShare.Core.dll
+E:\Doc share app\src\PharmaDocShare.Core\bin\Release\net8.0-windows\PharmaDocShare.Core.pdb
+E:\Doc share app\src\PharmaDocShare.Core\obj\Release\net8.0-windows\PharmaDocShare.Core.csproj.AssemblyReference.cache
+E:\Doc share app\src\PharmaDocShare.Core\obj\Release\net8.0-windows\PharmaDocShare.Core.GeneratedMSBuildEditorConfig.editorconfig
+E:\Doc share app\src\PharmaDocShare.Core\obj\Release\net8.0-windows\PharmaDocShare.Core.AssemblyInfoInputs.cache
+E:\Doc share app\src\PharmaDocShare.Core\obj\Release\net8.0-windows\PharmaDocShare.Core.AssemblyInfo.cs
+E:\Doc share app\src\PharmaDocShare.Core\obj\Release\net8.0-windows\PharmaDocShare.Core.csproj.CoreCompileInputs.cache
+E:\Doc share app\src\PharmaDocShare.Core\obj\Release\net8.0-windows\PharmaDocShare.Core.dll
+E:\Doc share app\src\PharmaDocShare.Core\obj\Release\net8.0-windows\refint\PharmaDocShare.Core.dll
+E:\Doc share app\src\PharmaDocShare.Core\obj\Release\net8.0-windows\PharmaDocShare.Core.pdb
+E:\Doc share app\src\PharmaDocShare.Core\obj\Release\net8.0-windows\ref\PharmaDocShare.Core.dll

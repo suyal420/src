@@ -1,0 +1,15 @@
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\PharmaDocShare.Server.csproj.AssemblyReference.cache
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\PharmaDocShare.Server.GeneratedMSBuildEditorConfig.editorconfig
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\PharmaDocShare.Server.AssemblyInfoInputs.cache
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\PharmaDocShare.Server.AssemblyInfo.cs
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\PharmaDocShare.Server.csproj.CoreCompileInputs.cache
+E:\Doc share app\src\PharmaDocShare.Server\bin\Debug\net8.0-windows\PharmaDocShare.Server.deps.json
+E:\Doc share app\src\PharmaDocShare.Server\bin\Debug\net8.0-windows\PharmaDocShare.Server.dll
+E:\Doc share app\src\PharmaDocShare.Server\bin\Debug\net8.0-windows\PharmaDocShare.Server.pdb
+E:\Doc share app\src\PharmaDocShare.Server\bin\Debug\net8.0-windows\PharmaDocShare.Core.dll
+E:\Doc share app\src\PharmaDocShare.Server\bin\Debug\net8.0-windows\PharmaDocShare.Core.pdb
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\PharmaDo.1ABF7892.Up2Date
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\PharmaDocShare.Server.dll
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\refint\PharmaDocShare.Server.dll
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\PharmaDocShare.Server.pdb
+E:\Doc share app\src\PharmaDocShare.Server\obj\Debug\net8.0-windows\ref\PharmaDocShare.Server.dll

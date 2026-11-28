@@ -1,0 +1,5 @@
+E:\Doc share app\publish\PharmaDocShare.pdb
+E:\Doc share app\publish\PharmaDocShare.Core.pdb
+E:\Doc share app\publish\PharmaDocShare.Server.pdb
+E:\Doc share app\publish\PharmaDocShare.Client.pdb
+E:\Doc share app\publish\PharmaDocShare.exe

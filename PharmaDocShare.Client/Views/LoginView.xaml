@@ -1,0 +1,296 @@
+﻿<UserControl x:Class="PharmaDocShare.Client.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:PharmaDocShare.Client.Converters">
+
+    <UserControl.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVis" />
+        <converters:InverseBoolToVisibilityConverter x:Key="InvBoolToVis" />
+    </UserControl.Resources>
+
+    <!-- ═══════════════════════════════════════════════════════
+         Apple-style Login Screen
+         macOS Big Sur / Sequoia login aesthetic
+         Soft gradient bg, centered white card, clean typography
+    ═══════════════════════════════════════════════════════ -->
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F0F0F5" Offset="0" />
+                <GradientStop Color="#E8EAF2" Offset="1" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- Decorative background circles (Apple depth effect) -->
+        <Ellipse Width="600" Height="600" HorizontalAlignment="Left" VerticalAlignment="Top"
+                 Margin="-200,-200,0,0" Opacity="0.04">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#0A84FF" Offset="0"/>
+                    <GradientStop Color="Transparent" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+        <Ellipse Width="500" Height="500" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                 Margin="0,0,-180,-180" Opacity="0.04">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#BF5AF2" Offset="0"/>
+                    <GradientStop Color="Transparent" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- ══════════════ Login Card ══════════════ -->
+        <Border Width="440"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="White"
+                CornerRadius="20"
+                Padding="40,36"
+                BorderBrush="#D2D2D7"
+                BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="40" Color="#000000" Direction="270"
+                                  Opacity="0.12" ShadowDepth="8" />
+            </Border.Effect>
+
+            <StackPanel>
+                <!-- ── Brand Header ── -->
+                <StackPanel HorizontalAlignment="Center" Margin="0,0,0,28">
+                    <!-- App icon — large, rounded -->
+                    <Border Width="64" Height="64"
+                            Background="{StaticResource PrimaryBrush}"
+                            CornerRadius="16"
+                            HorizontalAlignment="Center" Margin="0,0,0,16">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="16" Color="#0A84FF" ShadowDepth="0" Opacity="0.4" />
+                        </Border.Effect>
+                        <Image Source="/PharmaDocShare.Client;component/Resources/docshare_logo.png"
+                               Width="48" Height="48"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+
+                    <TextBlock Text="DocShare"
+                               FontSize="22" FontWeight="Bold"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               Foreground="{StaticResource TextBrush}"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="Secure Document Management System"
+                               FontSize="12" FontFamily="{StaticResource AppFontFamily}"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               HorizontalAlignment="Center" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <!-- ── Server Address Section ── -->
+                <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Server Address"
+                               FontSize="12" FontWeight="SemiBold"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               VerticalAlignment="Center" />
+                    <Button Grid.Column="1"
+                            Command="{Binding AutoDetectServerCommand}"
+                            Content="&#x1F50D; Auto-Detect"
+                            Style="{StaticResource SecondaryButton}"
+                            Padding="10,4" FontSize="11" />
+                </Grid>
+
+                <Grid Margin="0,6,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="78" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0"
+                             Text="{Binding ServerAddress, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBox}"
+                             FontSize="13" />
+                    <TextBlock Grid.Column="1" Text=":"
+                               VerticalAlignment="Center" Margin="8,0"
+                               FontWeight="Bold" FontSize="14"
+                               Foreground="{StaticResource TextMutedBrush}" />
+                    <TextBox Grid.Column="2"
+                             Text="{Binding ServerPort, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBox}"
+                             FontSize="13" />
+                </Grid>
+
+                <TextBlock Text="{Binding AutoDetectMessage}"
+                           Visibility="{Binding HasAutoDetectMessage, Converter={StaticResource BoolToVis}}"
+                           FontSize="11" FontFamily="{StaticResource AppFontFamily}"
+                           Foreground="{StaticResource PrimaryBrush}"
+                           Margin="0,2,0,14" TextWrapping="Wrap" />
+
+                <!-- ── Divider ── -->
+                <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,8,0,20" />
+
+                <!-- ── Sign In Form ── -->
+                <StackPanel>
+                    <!-- Username -->
+                    <TextBlock Text="Username / Employee ID"
+                               FontSize="12" FontWeight="SemiBold"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,0,0,6" />
+                    <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                             KeyDown="Input_KeyDown"
+                             Style="{StaticResource ModernTextBox}"
+                             FontSize="14" Margin="0,0,0,16" />
+
+                    <!-- Password -->
+                    <TextBlock Text="Password"
+                               FontSize="12" FontWeight="SemiBold"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,0,0,6" />
+                    <PasswordBox x:Name="PasswordInput"
+                                 PasswordChanged="PasswordInput_PasswordChanged"
+                                 KeyDown="PasswordInput_KeyDown"
+                                 Style="{StaticResource ModernPasswordBox}"
+                                 FontSize="14" Margin="0,0,0,10" />
+
+                    <!-- Caps Lock Warning — Apple amber alert banner -->
+                    <Border x:Name="CapsLockWarning"
+                            Background="#FFF8E6"
+                            BorderBrush="#FF9F0A"
+                            BorderThickness="0,0,0,2"
+                            CornerRadius="8"
+                            Padding="12,8"
+                            Margin="0,0,0,12"
+                            Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#x26A0;&#xFE0F;" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="Caps Lock is ON — Passwords are case-sensitive."
+                                       FontSize="12" FontWeight="SemiBold"
+                                       FontFamily="{StaticResource AppFontFamily}"
+                                       Foreground="#B25000" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Sign In Button — full width, Apple blue -->
+                    <Button Content="Sign In to Network Vault"
+                            Command="{Binding LoginCommand}"
+                            IsDefault="True"
+                            Style="{StaticResource PrimaryButton}"
+                            FontSize="14" Padding="0,12"
+                            Margin="0,4,0,0" />
+                </StackPanel>
+
+                <!-- ── Update Available Banner (when Server version > Client version) ── -->
+                <Border Background="#EFF6FF"
+                        BorderBrush="#3B82F6"
+                        BorderThickness="1"
+                        CornerRadius="8" Padding="12,10" Margin="0,12,0,0"
+                        Visibility="{Binding HasUpdateNotice, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🔄" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding UpdateNoticeMessage}"
+                                   Foreground="#1D4ED8"
+                                   FontSize="12" FontWeight="SemiBold" FontFamily="{StaticResource AppFontFamily}"
+                                   TextWrapping="Wrap" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
+                <!-- ── Success Banner ── -->
+                <Border Background="#E8FFF1"
+                        BorderBrush="{StaticResource SuccessBrush}"
+                        BorderThickness="0,0,0,2"
+                        CornerRadius="8" Padding="12,10" Margin="0,14,0,0"
+                        Visibility="{Binding SuccessMessage, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#x2705;" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding SuccessMessage}"
+                                   Foreground="{StaticResource SuccessDarkBrush}"
+                                   FontSize="12" FontFamily="{StaticResource AppFontFamily}"
+                                   TextWrapping="Wrap" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
+                <!-- ── Error Banner ── -->
+                <Border Background="#FFE5E5"
+                        BorderBrush="{StaticResource ErrorBrush}"
+                        BorderThickness="0,0,0,2"
+                        CornerRadius="8" Padding="12,10" Margin="0,14,0,0"
+                        Visibility="{Binding ErrorMessage, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#x26D4;" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding ErrorMessage}"
+                                   Foreground="{StaticResource ErrorDarkBrush}"
+                                   FontSize="12" FontFamily="{StaticResource AppFontFamily}"
+                                   TextWrapping="Wrap" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
+                <!-- ── Footer compliance note ── -->
+                <TextBlock Text="&#x1F512; TLS 1.3 Encrypted &#x2022; Secure Document Vault"
+                           FontSize="11" FontFamily="{StaticResource AppFontFamily}"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           HorizontalAlignment="Center" Margin="0,20,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- ── First-Time Legal Disclaimer & Zero-Liability Agreement Overlay ── -->
+        <Grid x:Name="LegalAgreementOverlay" Background="#880F172A" Visibility="Collapsed" Panel.ZIndex="100">
+            <Border Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="14"
+                    Width="560" MaxHeight="600" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="24">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="28" ShadowDepth="6" Opacity="0.28" Color="#0F172A"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="⚖️ End-User &amp; Organization Legal Agreement" FontSize="17" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="Please review and accept before your first sign-in to DocShare." FontSize="12" Foreground="#64748B" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="300">
+                            <TextBlock FontSize="11.5" Foreground="#334155" TextWrapping="Wrap" LineHeight="18">
+                                <Run FontWeight="Bold" Text="1. 'AS-IS' SOFTWARE &amp; ZERO DEVELOPER LIABILITY"/>
+                                <LineBreak/>
+                                <Run Text="DocShare is provided free of charge on an 'AS-IS' and 'AS-AVAILABLE' basis without any warranties of any kind. The developer/author shall not be held legally, financially, or operationally liable for any direct, indirect, incidental, or consequential damages, data loss, downtime, misconfiguration, or regulatory audit outcomes."/>
+                                <LineBreak/><LineBreak/>
+                                <Run FontWeight="Bold" Text="2. FULL USER &amp; ORGANIZATION RESPONSIBILITY"/>
+                                <LineBreak/>
+                                <Run Text="The installing company, IT administrators, and end users assume 100% sole responsibility for server hosting, network security, regular backups, user permissions, password management, and compliance with applicable laws or standards (including FDA 21 CFR Part 11, WHO-GMP, ISO 9001, and data protection rules)."/>
+                                <LineBreak/><LineBreak/>
+                                <Run FontWeight="Bold" Text="3. ON-PREMISES DATA SOVEREIGNTY"/>
+                                <LineBreak/>
+                                <Run Text="All files, encryption keys, and databases remain exclusively on your organization's local hardware/network. The developer has zero access to, control over, or responsibility for any stored data."/>
+                                <LineBreak/><LineBreak/>
+                                <Run FontWeight="Bold" Text="4. ACCEPTANCE &amp; INDEMNIFICATION"/>
+                                <LineBreak/>
+                                <Run Text="By accepting this Agreement, you and your organization agree to indemnify and hold harmless the developer from any legal claims, penalties, or disputes arising from the use or misuse of this software."/>
+                            </TextBlock>
+                        </ScrollViewer>
+                    </Border>
+
+                    <CheckBox x:Name="ChkAcceptAgreement" Grid.Row="2" Margin="0,0,0,14" Cursor="Hand"
+                              Checked="ChkAcceptAgreement_Changed" Unchecked="ChkAcceptAgreement_Changed">
+                        <TextBlock Text="I accept this Agreement on behalf of myself and my organization, and acknowledge that the developer bears zero legal or operational responsibility."
+                                   FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B" TextWrapping="Wrap"/>
+                    </CheckBox>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Decline &amp; Exit" Click="BtnDeclineAgreement_Click"
+                                Style="{StaticResource SecondaryButton}" Padding="14,8" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnAcceptAgreement" Content="I Accept &amp; Continue" Click="BtnAcceptAgreement_Click"
+                                IsEnabled="False" Style="{StaticResource PrimaryButton}" Padding="16,8" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

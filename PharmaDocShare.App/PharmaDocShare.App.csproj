@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PharmaDocShare</RootNamespace>
+    <AssemblyName>PharmaDocShare</AssemblyName>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <Version>2.0.2611.96</Version>
+    <AssemblyVersion>2.0.2611.96</AssemblyVersion>
+    <FileVersion>2.0.2611.96</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Resources\app.ico" />
+    <Resource Include="Resources\docshare_logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PharmaDocShare.Core\PharmaDocShare.Core.csproj" />
+    <ProjectReference Include="..\PharmaDocShare.Server\PharmaDocShare.Server.csproj" />
+    <ProjectReference Include="..\PharmaDocShare.Client\PharmaDocShare.Client.csproj" />
+  </ItemGroup>
+</Project>
+

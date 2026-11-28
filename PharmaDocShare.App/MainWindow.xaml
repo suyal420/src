@@ -1,0 +1,208 @@
+﻿<Window x:Class="PharmaDocShare.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DocShare &#x2014; Network Document Vault"
+        Icon="Resources/app.ico"
+        Height="760" Width="1160"
+        MinHeight="500" MinWidth="800"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        ResizeMode="CanResize"
+        Background="{StaticResource BackgroundBrush}"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        TextOptions.TextHintingMode="Auto"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        FontFamily="{StaticResource AppFontFamily}">
+
+    <Window.Resources>
+        <!-- Segmented Tab Button for Server Mode Navigation -->
+        <Style x:Key="TitleBarTabButton" TargetType="RadioButton">
+            <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+            <Setter Property="Background" Value="#F1F5F9" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#E2E8F0" />
+            <Setter Property="Padding" Value="12,4" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="border" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E2E8F0" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource PrimaryDarkBrush}" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ═══════════════════════════════════════════════
+             macOS-Style Custom Title Bar
+             White/F5F5F7 background, subtle bottom border
+             Traffic-light controls on RIGHT (Windows style but Apple-clean)
+        ═══════════════════════════════════════════════ -->
+        <Border Grid.Row="0"
+                Background="White"
+                BorderBrush="#E5E5EA"
+                BorderThickness="0,0,0,1"
+                MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid Margin="16,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- App Icon + Title (Left) -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- App icon pill -->
+                    <Border Background="#EBF2FF" CornerRadius="8" Padding="4" Margin="0,0,10,0">
+                        <Image Source="Resources/docshare_logo.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+                    <TextBlock Text="DocShare"
+                               FontWeight="SemiBold" FontSize="14"
+                               Foreground="{StaticResource TextBrush}"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="&#x2022; Network Document Vault"
+                               FontSize="12" Foreground="{StaticResource TextMutedBrush}"
+                               Margin="8,0,0,0" VerticalAlignment="Center" />
+                    <!-- Mode Badge -->
+                    <Border x:Name="ModeBadge"
+                            Background="{StaticResource PrimaryBrush}"
+                            CornerRadius="6" Padding="8,2"
+                            Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="ModeBadgeText"
+                                   Text="CLIENT MODE"
+                                   FontSize="10" FontWeight="Bold"
+                                   Foreground="White"
+                                   FontFamily="{StaticResource AppFontFamily}" />
+                    </Border>
+
+                    <!-- Server Mode Navigation Tabs (Visible only in Server Mode) -->
+                    <StackPanel x:Name="ServerNavTabs" Orientation="Horizontal" Visibility="Collapsed" Margin="24,0,0,0" VerticalAlignment="Center">
+                        <RadioButton x:Name="BtnTabDocVault" Content="📁 Document Vault" GroupName="ServerViewToggle"
+                                     IsChecked="True" Click="BtnTabDocVault_Click"
+                                     Style="{StaticResource TitleBarTabButton}" Margin="0,0,6,0" />
+                        <RadioButton x:Name="BtnTabServerDashboard" Content="📊 Server Dashboard" GroupName="ServerViewToggle"
+                                     Click="BtnTabServerDashboard_Click"
+                                     Style="{StaticResource TitleBarTabButton}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Window Control Buttons (Right) — Apple clean style -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnUpdateApp" Click="BtnUpdateApp_Click"
+                            Visibility="Collapsed"
+                            Background="#EFF6FF" Foreground="#1D4ED8" BorderBrush="#93C5FD" BorderThickness="1"
+                            Padding="10,4" Margin="0,0,10,0" Cursor="Hand" VerticalAlignment="Center"
+                            ToolTip="A new update is available. Click to update DocShare.">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="7"/>
+                            </Style>
+                        </Button.Resources>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔄" FontSize="12" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtUpdateAppLabel" Text="Update App" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Content="&#x2014;" Click="BtnMinimize_Click"
+                            Style="{StaticResource WindowControlButton}"
+                            Margin="0,0,2,0" ToolTip="Minimize"
+                            FontSize="14" />
+                    <Button x:Name="BtnMaximize" Content="&#x1F5D6;" Click="BtnMaximize_Click"
+                            Style="{StaticResource WindowControlButton}"
+                            Margin="0,0,2,0" ToolTip="Maximize / Restore" />
+                    <Button Content="&#x2715;" Click="BtnClose_Click"
+                            Style="{StaticResource WindowCloseButton}"
+                            Margin="0" ToolTip="Close" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <ContentControl x:Name="MainContentArea" Grid.Row="1" />
+
+        <!-- ═══════════════════════════════════════════════
+             Modal Overlay (About / Features / Terms)
+             Apple sheet-style: frosted overlay + rounded card
+        ═══════════════════════════════════════════════ -->
+        <Grid x:Name="FooterModalOverlay" Grid.RowSpan="2" Background="#66000000" Visibility="Collapsed">
+            <Border Width="700" MaxHeight="600"
+                    Background="{StaticResource CardBrush}"
+                    CornerRadius="16" Padding="0"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="40" ShadowDepth="0" Opacity="0.35" Color="#000000" />
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Modal Header -->
+                    <Border Grid.Row="0" Background="#F5F5F7" CornerRadius="15,15,0,0"
+                            Padding="28,20" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,0,0,1">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="ModalIcon" Text="&#x2139;&#xFE0F;" FontSize="22" Margin="0,0,12,0" VerticalAlignment="Center" />
+                                <TextBlock x:Name="ModalTitle" Text="About DocShare"
+                                           FontSize="17" FontWeight="SemiBold"
+                                           FontFamily="{StaticResource AppFontFamily}"
+                                           Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Button Content="&#x2715;" Click="BtnCloseModal_Click"
+                                    Style="{StaticResource WindowControlButton}"
+                                    HorizontalAlignment="Right" Padding="10,6" FontSize="14" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Modal Scrollable Content -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="460" Margin="0">
+                        <StackPanel x:Name="ModalContentPanel" Margin="28,20" />
+                    </ScrollViewer>
+
+                    <!-- Modal Footer -->
+                    <Border Grid.Row="2" Background="#F5F5F7" CornerRadius="0,0,15,15"
+                            BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0"
+                            Padding="28,16">
+                        <Button Content="Done" Click="BtnCloseModal_Click"
+                                Style="{StaticResource PrimaryButton}"
+                                HorizontalAlignment="Right" Padding="28,9" />
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
